@@ -4,25 +4,15 @@ include:
 ---
 metadata:
   title: >-
-    Request Release of Info
+    Ask to see a sealed eviction record
   short title: >-
-    Request Release of Info
+    Ask to see a sealed eviction record
   description: |-
     This interview helps someone in Massachusetts request a release of sealed information in eviction cases.
   can_I_use_this_form: |
-    If you are a named party or representative of a named party in an eviction case, you can use this interview to request the release of sealed information.
+    Use this form to ask a Massachusetts court to let you see a sealed eviction record.
   before_you_start: |
-    This interview will help you request for Release of Information (Sealed Eviction Case).
-    
-    Before you get started, please gather:
-    
-    * Docket Number
-    * Court Department
-    * Court Division
-    * Name of parties
-    * Purpose of filing the form
-    * Attorney's contact information
-    * Attorney's Signature
+    Get the case number, court name, and names of both sides from your case papers.
   maturity: production
   estimated_completion_minutes: 10
   estimated_completion_delta: 5
@@ -62,7 +52,7 @@ code: |
   AL_DEFAULT_STATE = "MA"
 ---
 code: |
-  github_repo_name =  'docassemble-RequestReleaseOfInfo'
+  github_repo_name =  'docassemble-MATCRequestReleaseOfInfo'
 ---
 code: |
   interview_short_title = "Request for Release of Information (Sealed Eviction Case)"
@@ -82,32 +72,8 @@ comment: |
   Controls order and branching logic for questions specific to this form
 id: interview_order_request_release_of_info
 code: |
-  # Set the allowed courts for this interview
-  allowed_courts = ['Boston Municipal Court', 'District Court', 'Housing Court']
-  nav.set_section("review_request_release_of_info")
-  # Below sets the user_role and user_ask_role by asking a question.
-  # You can set user_ask_role directly instead to either 'plaintiff' or 'defendant'
-  user_ask_role
-  Request_for_Release_of_Information
-  is_named_party
-  is_for_psejg
-  set_progress(14)
-  agency1
-  docket_number
-  trial_court.department
-  set_progress(28)
-  trial_court.division
-  defendants.gather()
-  plaintiffs.gather()
-  set_progress(42)
-  attorneys.gather()
-  attorneys[0].phone_number
-  attorneys[0].address.address
-  set_progress(56)
-  attorneys[0].mobile_number
-  attorneys[0].email
-  set_progress(70)
-  signature_date
+  court_department
+  requester_name
   interview_order_request_release_of_info = True
 ---
 ###################### Main order ######################
@@ -118,8 +84,11 @@ mandatory: True
 code: |
   al_intro_screen
   request_release_of_info_intro
+  if not sealed_ma_case:
+    other_case_exit
+  if not any([is_named_party, is_for_psejg, is_for_moneyjudgement, is_for_crim_investigation]):
+    no_reason_exit
   interview_order_request_release_of_info
-  signature_date
   # Store anonymous data for analytics / statistics
   store_variables_snapshot(
       persistent=True,
@@ -128,255 +97,153 @@ code: |
           "reached_interview_end": True,
       },
   )
+  request_preview
   request_release_of_info_download
 ---
 id: Request_Release_of_Info
 continue button field: request_release_of_info_intro
 question: |
-  Request Release of Info
+  Ask to see a sealed eviction record
 subquestion: |
-  This interview will help you request for Release of Information (Sealed Eviction Case).
-  
-  Before you get started, please gather:
-  
-  * Docket Number
-  * Court Department
-  * Court Division
-  * Name of parties
-  * Purpose of filing the form
-  * Attorney's contact information
-  * Attorney's Signature
-
-  If you are a named party or representative of a named party in an eviction case, you can use this interview to request the release of sealed information.
-
-  Most people take about 10 minutes to complete this interview.
+  A sealed record is a court file the public cannot see. This form asks the court
+  for access. The court decides what you can see. Get the court name, case number,
+  and names of both sides from your case papers.
 ---
-id: Request for Release of Information
+id: sealed case
 question: |
-  Request for Release of Information
-continue button field: Request_for_Release_of_Information
+  Are you asking to see a sealed Massachusetts eviction case?
+yesno: sealed_ma_case
 ---
-id: Named party or representative
+id: other case exit
+event: other_case_exit
 question: |
-  Named party or representative
+  This form is for sealed eviction cases in Massachusetts
 subquestion: |
-  Are you a named party or representative?
-fields:
-  - "Is named party": is_named_party
-    datatype: yesno
+  To seal a case, or to learn how access works, see the
+  [court's guide to sealed eviction records](https://www.mass.gov/info-details/sealing-eviction-court-records).
+buttons:
+  - Exit: exit
 ---
-id: Purpose of the Request
+id: grounds for access
 question: |
-  Purpose of the Request
+  Why do you need the record?
+subquestion: |
+  Check each box that fits. Leave them blank if none fit.
+  For research and other public purposes, tell the court why you need access.
+  Names and other details that identify people usually stay sealed.
+  The court cannot release those details for business use under that rule.
 fields:
-  - "Is for psejg": is_for_psejg
+  - I am named in this case, or I represent someone named in it: is_named_party
     datatype: yesno
-  - "Psejg info block": psejg_info_block
+  - I need it for public safety, research, teaching, news reporting, or government work: is_for_psejg
+    datatype: yesno
+  - I need it to collect money a court ordered someone to pay: is_for_moneyjudgement
+    datatype: yesno
+  - I need it to pursue a criminal investigation or prosecution, or information from the record was used as evidence in a prosecution that led to a charge: is_for_crim_investigation
+    datatype: yesno
+  - Explain your public purpose: psejg_info_block
+    show if: is_for_psejg
     maxlength: 44
-  - "Is for moneyjudgement": is_for_moneyjudgement
-    datatype: yesno
-  - "Moneyjudgment info block": moneyjudgment_info_block
-    maxlength: 76
-  - "Is for crim investigation": is_for_crim_investigation
-    datatype: yesno
-  - "Crim info block": crim_info_block
-    maxlength: 24
----
-id: Representative Firm Information
-question: |
-  Representative Firm Information
-fields:
-  - "Agency1": agency1
-    maxlength: 24
+  - More details about your public purpose (optional): psejg_info_block_more
+    show if: is_for_psejg
     required: False
-  - "Bar number": bar_number
-    maxlength: 34
+    maxlength: 70
+  - Explain the money judgment: moneyjudgment_info_block
+    show if: is_for_moneyjudgement
+    maxlength: 60
+  - More details about the judgment (optional): moneyjudgment_info_block_more
+    show if: is_for_moneyjudgement
+    required: False
+    maxlength: 70
+  - Explain the criminal matter: crim_info_block
+    show if: is_for_crim_investigation
+    maxlength: 24
+  - More details about the criminal matter (optional): crim_info_block_more
+    show if: is_for_crim_investigation
+    required: False
+    maxlength: 70
+  - note: |
+      If you need more space, attach a page when you file. Put the case number on it.
 ---
-id: preview request_release_of_info
+id: no reason exit
+event: no_reason_exit
 question: |
-  Preview your form before you sign it
+  This request needs a reason listed on the court form
 subquestion: |
-  Here is a preview of the form you will sign on the next page.   
-  
-  ${ al_court_bundle.as_pdf(key='preview') }
+  Ask the clerk about other ways to get the information you need.
+  You can also [read the court's guide](https://www.mass.gov/info-details/sealing-eviction-court-records).
+buttons:
+  - Exit: exit
+---
+id: case details
+question: |
+  What does the case paperwork say?
+fields:
+  - Court department: court_department
+    choices:
+      - Boston Municipal Court
+      - District Court
+      - Housing Court
+  - Court division or county: court_division
+  - Case number (docket number): docket_number
+  - Landlord or owner listed as plaintiff: plaintiff_names
+  - Tenant or occupant listed as defendant: defendant_names
+---
+id: requester
+question: |
+  How can the court reach you?
+subquestion: |
+  Use your own name. You will sign the printed form.
+fields:
+  - Full name: requester_name
+  - Firm or agency, if any: agency1
+    required: False
+  - Lawyer's bar number, if you have one: bar_number
+    required: False
+  - Street address: requester_street
+  - Apartment or unit: requester_unit
+    required: False
+  - City or town: requester_city
+  - State: requester_state
+  - ZIP code: requester_zip
+  - Home or work phone: requester_phone
+    required: False
+  - Cell phone: requester_mobile
+    required: False
+  - Email: requester_email
+    datatype: email
+    required: False
+---
+id: preview sealed record request
+question: |
+  Check your request
+subquestion: |
+  ${ al_court_bundle.as_pdf(key="preview") }
 
-  Click the image to open it in a new tab. Click the "Edit answers" button
-  to edit your answers.
-
-  ${ action_button_html(url_action('review_request_release_of_info'), label='Edit answers', color='info') }
-  
-  Remember to come back to this window to continue and sign your form.
-continue button field: request_release_of_info_preview_question    
+  ${ action_button_html(url_action("review_request_release_of_info"), label="Edit answers") }
+continue button field: request_preview
 ---
-code: |
-  signature_fields = ['attorneys[0].signature']
----
-code: |
-  # This is a placeholder for the addresses that will be searched
-  # for matching address to court. Edit if court venue is based on 
-  # a different address than the user's
-  [user.address.address for user in users.complete_elements()]
-  addresses_to_search = [user.address for user in users.complete_elements()]
----
-id: request release of info review screen
+id: review request release of info
 event: review_request_release_of_info
 question: |
-  Review your answers
+  Check your answers
 review:
-  - Edit: docket_number
+  - Edit: court_department
     button: |
-      **Docket number**:
-      ${ docket_number }
-  - Edit: trial_court
-    button: |
-      **Trial court**
-  
-      % if defined("trial_court.department"):
-      * department: ${ trial_court.department }
-      % endif
-      % if defined("trial_court.division"):
-      * division: ${ trial_court.division }
-      % endif
-  - Edit: defendants.revisit
-    button: |
-      **Defendants**
-
-      % for item in defendants:
-        * ${ item }
-      % endfor
-  - Edit: plaintiffs.revisit
-    button: |
-      **Plaintiffs**
-
-      % for item in plaintiffs:
-        * ${ item }
-      % endfor
-  - Edit: attorneys.revisit
-    button: |
-      **Attorneys**
-
-      % for item in attorneys:
-        * ${ item }
-      % endfor
-  - Edit: agency1
-    button: |
-      **Agency1**:
-      ${ agency1 }
+      **Case**: ${ docket_number }, ${ court_department }, ${ court_division }. ${ plaintiff_names } v. ${ defendant_names }
   - Edit: is_named_party
     button: |
-      **Is named party**:
-      ${ word(yesno(is_named_party)) }
-  - Edit: is_for_psejg
+      **Why you need access**: Review the boxes and details you chose.
+  - Edit: requester_name
     button: |
-      **Is for psejg**:
-      ${ word(yesno(is_for_psejg)) }
-  - Edit: psejg_info_block
-    button: |
-      **Psejg info block**:
-      ${ psejg_info_block }
-  - Edit: is_for_moneyjudgement
-    button: |
-      **Is for moneyjudgement**:
-      ${ word(yesno(is_for_moneyjudgement)) }
-  - Edit: moneyjudgment_info_block
-    button: |
-      **Moneyjudgment info block**:
-      ${ moneyjudgment_info_block }
-  - Edit: is_for_crim_investigation
-    button: |
-      **Is for crim investigation**:
-      ${ word(yesno(is_for_crim_investigation)) }
-  - Edit: crim_info_block
-    button: |
-      **Crim info block**:
-      ${ crim_info_block }
-  - Edit: bar_number
-    button: |
-      **Bar number**:
-      ${ bar_number }
-  - Edit: signature_date
-    button: |
-      **Date of signature**:
-      ${ signature_date }
----
-continue button field: defendants.revisit
-id: "edit defendants"
-question: |
-  Edit defendants
-subquestion: |
-  ${ defendants.table }
-
-  ${ defendants.add_action() }
----
-table: defendants.table
-rows: defendants
-columns:
-  - Name: |
-      row_item.name.full() if defined("row_item.name.first") else ""
-edit:
-  - name.first
-confirm: True
-
----
-continue button field: plaintiffs.revisit
-id: "edit plaintiffs"
-question: |
-  Edit plaintiffs
-subquestion: |
-  ${ plaintiffs.table }
-
-  ${ plaintiffs.add_action() }
----
-table: plaintiffs.table
-rows: plaintiffs
-columns:
-  - Name: |
-      row_item.name.full() if defined("row_item.name.first") else ""
-edit:
-  - name.first
-confirm: True
-
----
-continue button field: attorneys.revisit
-id: "edit attorneys"
-question: |
-  Edit attorneys
-subquestion: |
-  ${ attorneys.table }
-
-  ${ attorneys.add_action() }
----
-table: attorneys.table
-rows: attorneys
-columns:
-  - Name: |
-      row_item.name.full() if defined("row_item.name.first") else ""
-  - Phone number: |
-      row_item.phone_number if defined("row_item.phone_number") else ""
-  - Address: |
-      row_item.address.block() if defined("row_item.address.city") else ""
-  - Mobile number: |
-      row_item.mobile_number if defined("row_item.mobile_number") else ""
-  - Email: |
-      row_item.email if defined("row_item.email") else ""
-  - Signature: |
-      row_item.signature if defined("row_item.signature") else ""
-edit:
-  - name.first
-  - phone_number
-  - address.city
-  - mobile_number
-  - email
-  - signature
-confirm: True
-
+      **Your contact details**: ${ requester_name }, ${ requester_street }, ${ requester_city }
 ---
 id: download request_release_of_info
 event: request_release_of_info_download
 question: |
   All done
 subquestion: |
-  Thank you ${users}. Your form is ready to download and deliver.
+  Print the request. Check the boxes and names. Sign and date it under penalty of perjury. File it with the clerk at the court that sealed the case.
   
   View, download and send your form below. Click the "Edit answers" button to fix any mistakes.
 
@@ -419,36 +286,31 @@ attachment:
   pdf template file: request_release_of_info.pdf
   fields:
       - "docket_number": ${ docket_number }
-      - "trial_court_department": ${ trial_court.department }
-      - "trial_court_division": ${ trial_court.division }
-      - "defendants": ${ defendants }
-      - "plaintiffs": ${ plaintiffs }
-      - "attorneys1_name_full": ${ attorneys[0] }
-      - "attorneys1_name_full__1": ${ attorneys[0] }
-      - "attorneys1_name_full__2": ${ attorneys[0] }
-      - "agency1": ${ agency1 }
-      - "agency1__1": ${ agency1 }
+      - "trial_court_department": ${ court_department }
+      - "trial_court_division": ${ court_division }
+      - "defendants": ${ defendant_names }
+      - "plaintiffs": ${ plaintiff_names }
+      - "requester_name_full": ${ requester_name }
+      - "requester_name_full__1": ${ requester_name }
+      - "requester_name_full__2": ${ requester_name }
+      - "agency_name": ${ agency1 }
+      - "agency_name__1": ${ agency1 }
       - "is_named_party": ${ is_named_party }
       - "is_for_psejg": ${ is_for_psejg }
-      - "psejg_info_block": ${ psejg_info_block }
-      - "psejg_info_block__1": ${ psejg_info_block }
+      - "psejg_info_block": ${ psejg_info_block if is_for_psejg else "" }
+      - "psejg_info_block__1": ${ psejg_info_block_more if is_for_psejg else "" }
       - "is_for_moneyjudgement": ${ is_for_moneyjudgement }
-      - "moneyjudgment_info_block": ${ moneyjudgment_info_block }
-      - "moneyjudgment_info_block__1": ${ moneyjudgment_info_block }
+      - "moneyjudgment_info_block": ${ moneyjudgment_info_block if is_for_moneyjudgement else "" }
+      - "moneyjudgment_info_block__1": ${ moneyjudgment_info_block_more if is_for_moneyjudgement else "" }
       - "is_for_crim_investigation": ${ is_for_crim_investigation }
-      - "crim_info_block": ${ crim_info_block }
-      - "crim_info_block__1": ${ crim_info_block }
+      - "crim_info_block": ${ crim_info_block if is_for_crim_investigation else "" }
+      - "crim_info_block__1": ${ crim_info_block_more if is_for_crim_investigation else "" }
       - "bar_number": ${ bar_number }
-      - "attorneys1_phone_number": ${ attorneys[0].phone_number }
-      - "attorneys1_address_unit": ${ attorneys[0].address.unit }
-      - "attorneys1_mobile_number": ${ attorneys[0].mobile_number }
-      - "attorneys1_address_address": ${ attorneys[0].address.address }
-      - "attorneys1_address_state": ${ attorneys[0].address.state }
-      - "attorneys1_address_zip": ${ attorneys[0].address.zip }
-      - "attorneys1_email": ${ attorneys[0].email }
-      - "attorneys1_address_city": ${ attorneys[0].address.city }
-      - "attorneys1_signature": ${ attorneys[0].signature_if_final(i) }
-      - "signature_date": ${ signature_date }
-
-
-
+      - "requester_phone_number": ${ requester_phone }
+      - "requester_address_unit": ${ requester_unit }
+      - "requester_mobile_number": ${ requester_mobile }
+      - "requester_address_address": ${ requester_street }
+      - "requester_address_state": ${ requester_state }
+      - "requester_address_zip": ${ requester_zip }
+      - "requester_email": ${ requester_email }
+      - "requester_address_city": ${ requester_city }
