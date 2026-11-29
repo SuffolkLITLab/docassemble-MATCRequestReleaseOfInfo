@@ -45,15 +45,15 @@ def find_package_data(where='.', package='', exclude=standard_exclude, exclude_d
 
 setup(name='docassemble.MATCRequestReleaseOfInfo',
       version='1.0',
-      description=('Request for Release of Sealed Information'),
-      long_description='# docassemble.RequestReleaseOfInfo\r\n\r\nRequest Release of Info\r\n\r\n## Author\r\n\r\nGrant-A-LIT\r\n\r\n',
+      description='This interview helps someone in Massachusetts request a release of sealed information in eviction cases.',
+      long_description=open('README.md', encoding='utf-8').read(),
       long_description_content_type='text/markdown',
       author='Grant Alexander',
       author_email='litlab@suffolk.edu',
       license='MIT',
       url='https://courtformsonline.org',
       packages=find_namespace_packages(),
-      install_requires=['docassemble.AssemblyLine @ git+https://github.com/SuffolkLITLab/docassemble-AssemblyLine.git@main'],
+      install_requires=['docassemble.LITLabTheme @ git+https://github.com/SuffolkLITLab/docassemble-LITLabTheme.git@main', 'docassemble.AssemblyLine @ git+https://github.com/SuffolkLITLab/docassemble-AssemblyLine.git@main'],
       zip_safe=False,
       package_data=find_package_data(where='docassemble/MATCRequestReleaseOfInfo/', package='docassemble.MATCRequestReleaseOfInfo'),
      )

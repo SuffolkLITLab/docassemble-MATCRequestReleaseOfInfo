@@ -12,17 +12,18 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "docassemble.MATCRequestReleaseOfInfo"
 version = "1.0"
-description = "Request for Release of Sealed Information"
+description = "This interview helps someone in Massachusetts request a release of sealed information in eviction cases."
 readme = "README.md"
 authors = [
-    { name = "Grant Alexander", email = "litlab@suffolk.edu" },
+    { name = "Grant Alexander" },
 ]
 dependencies = [
+    "docassemble.LITLabTheme @ git+https://github.com/SuffolkLITLab/docassemble-LITLabTheme.git@main",
     "docassemble.AssemblyLine @ git+https://github.com/SuffolkLITLab/docassemble-AssemblyLine.git@main",
 ]
 
 [project.urls]
-Homepage = "https://courtformsonline.org"
+Homepage = "https://github.com/SuffolkLITLab/docassemble-MATCRequestReleaseOfInfo"
 
 [tool.setuptools.packages.find]
 where = [

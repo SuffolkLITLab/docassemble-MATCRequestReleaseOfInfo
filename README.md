@@ -1,8 +1,9 @@
-# docassemble.RequestReleaseOfInfo
+# Ask to see a sealed eviction record
 
-Request Release of Info
+This interview helps someone in Massachusetts request a release of sealed information in eviction cases.
 
-## Author
+Start at `docassemble.MATCRequestReleaseOfInfo:request_release_of_info.yml`.
 
-Grant-A-LIT
+## Authors
 
+Grant Alexander.

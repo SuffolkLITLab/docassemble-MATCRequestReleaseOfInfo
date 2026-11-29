@@ -1,47 +1,53 @@
 ---
 include:
-  - docassemble.AssemblyLine:assembly_line.yml
+- docassemble.AssemblyLine:assembly_line.yml
+- docassemble.LITLabTheme:main.yml
 ---
 metadata:
-  title: >-
-    Ask to see a sealed eviction record
-  short title: >-
-    Ask to see a sealed eviction record
-  description: |-
-    This interview helps someone in Massachusetts request a release of sealed information in eviction cases.
-  can_I_use_this_form: |
-    Use this form to ask a Massachusetts court to let you see a sealed eviction record.
-  before_you_start: |
-    Get the case number, court name, and names of both sides from your case papers.
-  maturity: production
+  title: Ask to see a sealed eviction record
+  short title: Ask to see a sealed eviction record
+  description: This interview helps someone in Massachusetts request a release of sealed information in
+    eviction cases.
+  can_I_use_this_form: 'Use this form to ask a Massachusetts court to let you see a sealed eviction record.
+
+    '
+  before_you_start: 'Get the case number, court name, and names of both sides from your case papers.
+
+    '
+  maturity: testing
   estimated_completion_minutes: 10
   estimated_completion_delta: 5
-  LIST_topics: 
-    - "GO-00-00-00-00"
-    - "GO-02-00-00-00"
+  LIST_topics:
+  - HO-02-00-00-00
   tags:
-    - "GO-00-00-00-00"
-    - "GO-02-00-00-00"
+  - HO-02-00-00-00
   authors:
-    - Grant-A-LIT
+  - Grant Alexander
   original_form:
-    - https://www.mass.gov/doc/request-for-release-of-information/download
-  original_form_published_on: ""
-  allowed_courts: 
-    - "Boston Municipal Court"
-    - "District Court"
-    - "Housing Court"
-  typical_role: "unknown"
-  al_weaver_version: "1.11.0"
-  generated_on: "2025-09-17"
+  - https://www.mass.gov/doc/request-for-release-of-information/download
+  allowed_courts:
+  - Boston Municipal Court
+  - District Court
+  - Housing Court
+  typical_role: unknown
+  al_weaver_version: 1.11.0
+  generated_on: '2025-09-17'
   languages:
-    - en
+  - en
   jurisdiction: NAM-US-US+MA
-  review_date: 2025-09-17
+  review_date: '2026-11-29'
   form_titles:
-    - Request Release of Info
-  form_numbers: []
-  update_notes: |
+  - Request for Release of Information
+  form_numbers:
+  - TC0110
+  update_notes: Updated the interview, checked the court templates, and tested completed PDFs in November
+    2026.
+  help_page_url: https://www.mass.gov/info-details/sealing-eviction-court-records
+  help_page_title: Access to sealed eviction records
+  when_you_are_finished: Print, sign, and date your request. File it with the clerk of the court that
+    sealed the case. The court decides what information you may see.
+  integrated_efiling: false
+  integrated_email_filing: false
 ---
 code: |
   # This controls the default country and list of states in address field questions
