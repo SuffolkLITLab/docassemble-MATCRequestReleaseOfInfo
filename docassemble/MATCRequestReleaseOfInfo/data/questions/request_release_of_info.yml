@@ -112,7 +112,9 @@ subquestion: |
 id: sealed case
 question: |
   Are you asking to see a sealed Massachusetts eviction case?
-yesno: sealed_ma_case
+fields:
+  - no label: sealed_ma_case
+    datatype: yesnoradio
 ---
 id: other case exit
 event: other_case_exit
