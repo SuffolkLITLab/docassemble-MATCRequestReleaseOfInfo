@@ -1,8 +1,3 @@
-license = "MIT"
-license-files = [
-    "LICENSE",
-]
-
 [build-system]
 requires = [
     "setuptools==80.9.0",
@@ -14,6 +9,8 @@ name = "docassemble.MATCRequestReleaseOfInfo"
 version = "1.0"
 description = "This interview helps someone in Massachusetts request a release of sealed information in eviction cases."
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [
     { name = "Grant Alexander" },
 ]
@@ -22,6 +19,8 @@ dependencies = [
     "docassemble.AssemblyLine @ git+https://github.com/SuffolkLITLab/docassemble-AssemblyLine.git@main",
 ]
 
+maintainers = [{ email = "litlab@suffolk.edu" }]
+
 [project.urls]
 Homepage = "https://github.com/SuffolkLITLab/docassemble-MATCRequestReleaseOfInfo"
 
@@ -29,3 +28,4 @@ Homepage = "https://github.com/SuffolkLITLab/docassemble-MATCRequestReleaseOfInf
 where = [
     ".",
 ]
+include = ["docassemble.MATCRequestReleaseOfInfo", "docassemble.MATCRequestReleaseOfInfo.*"]
