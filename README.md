@@ -1,6 +1,6 @@
 # Ask to see a sealed eviction record
 
-Ask a Massachusetts court for access to a sealed eviction record. This interview fills out the Request for Release of Information (Sealed Eviction Case), form TC0110. Use it to ask to see information in a case that is already sealed. If you want to seal your own eviction record, you need a different form.
+Ask a Massachusetts court for access to a sealed eviction record. This interview fills out the Request for Release of Information (Sealed Eviction Case), form TC0110. Use it to ask to see information in a case that is already sealed. If you want to seal your own eviction record, you need a different form. Gather the case details you know and your reason for asking. Then print and sign the request and file it with the court that sealed the case. The court decides what you can see.
 
 You can ask if you are a party named in the case or represent one. The form also lists reasons tied to public safety, research, teaching, news reporting, government work, collecting a money judgment, and certain criminal matters. The court decides what it may release.
 
