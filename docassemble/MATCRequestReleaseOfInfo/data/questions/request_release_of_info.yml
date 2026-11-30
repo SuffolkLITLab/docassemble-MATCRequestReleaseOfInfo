@@ -322,14 +322,32 @@ attachment:
       - "agency_name__1": ${ agency1 }
       - "is_named_party": ${ is_named_party }
       - "is_for_psejg": ${ is_for_psejg }
-      - "psejg_info_block": ${ psejg_info_block if is_for_psejg else "" }
-      - "psejg_info_block__1": ${ psejg_info_block_more if is_for_psejg else "" }
+      - "psejg_info_block": |
+          % if is_for_psejg:
+          ${ psejg_info_block }
+          % endif
+      - "psejg_info_block__1": |
+          % if is_for_psejg:
+          ${ psejg_info_block_more }
+          % endif
       - "is_for_moneyjudgement": ${ is_for_moneyjudgement }
-      - "moneyjudgment_info_block": ${ moneyjudgment_info_block if is_for_moneyjudgement else "" }
-      - "moneyjudgment_info_block__1": ${ moneyjudgment_info_block_more if is_for_moneyjudgement else "" }
+      - "moneyjudgment_info_block": |
+          % if is_for_moneyjudgement:
+          ${ moneyjudgment_info_block }
+          % endif
+      - "moneyjudgment_info_block__1": |
+          % if is_for_moneyjudgement:
+          ${ moneyjudgment_info_block_more }
+          % endif
       - "is_for_crim_investigation": ${ is_for_crim_investigation }
-      - "crim_info_block": ${ crim_info_block if is_for_crim_investigation else "" }
-      - "crim_info_block__1": ${ crim_info_block_more if is_for_crim_investigation else "" }
+      - "crim_info_block": |
+          % if is_for_crim_investigation:
+          ${ crim_info_block }
+          % endif
+      - "crim_info_block__1": |
+          % if is_for_crim_investigation:
+          ${ crim_info_block_more }
+          % endif
       - "bar_number": ${ bar_number }
       - "requester_phone_number": ${ requester_phone }
       - "requester_address_unit": ${ requester_unit }
