@@ -7,11 +7,11 @@ metadata:
   title: Ask to see a sealed eviction record
   short title: Ask to see a sealed eviction record
   description: |
-    Ask a Massachusetts court for access to a sealed eviction record. This interview fills out the Request for Release of Information (Sealed Eviction Case), form TC0110. Use it to ask to see information in a case that is already sealed. If you want to seal your own eviction record, you need a different form. Gather the case details you know and your reason for asking. Then print and sign the request and file it with the court that sealed the case. The court decides what you can see.
+    Use this form to ask to see a sealed eviction record in Massachusetts. A sealed record is a court file the public cannot see. If you want to seal your own case, you need a different form. At the end, print and sign the form. File it with the court that sealed the case. The court decides what you can see.
   can_I_use_this_form: |
-    You can ask if you are a party named in the case or represent one. The form also lists reasons tied to public safety, research, teaching, news reporting, government work, collecting a money judgment, and certain criminal matters. The court decides what it may release.
+    You can ask to see the record if you are a party in the case or act for one. A party is a person or group named in the case as a plaintiff or defendant. You can also ask for other reasons, such as research or collecting money the court ordered someone to pay. The form lists all the reasons you can use.
   before_you_start: |
-    Gather the court name and division, case number, and names of the landlord and tenant if you have them. Have your contact information ready. If you are asking for a reason other than being a party or representing one, be ready to say what you need and why. If you lack case details, ask the clerk how to complete those lines.
+    Look for the court name, case number, and names of the landlord and tenant on your case papers. Have your own contact details ready. If you do not have the case papers, fill in what you know. Ask the clerk about any blanks before you file.
   maturity: testing
   estimated_completion_minutes: 10
   estimated_completion_delta: 5
@@ -21,8 +21,7 @@ metadata:
   - HO-02-00-00-00
   authors:
   - Grant Alexander
-  original_form:
-  - https://www.mass.gov/doc/request-for-release-of-information/download
+  original_form: https://www.mass.gov/doc/request-for-release-of-information/download
   allowed_courts:
   - Boston Municipal Court
   - District Court
@@ -33,7 +32,7 @@ metadata:
   languages:
   - en
   jurisdiction: NAM-US-US+MA
-  review_date: '2026-11-29'
+  review_date: '2026-11-30'
   form_titles:
   - Request for Release of Information
   form_numbers:
@@ -43,7 +42,7 @@ metadata:
   help_page_url: https://www.mass.gov/info-details/sealing-eviction-court-records
   help_page_title: Access to sealed eviction records
   when_you_are_finished: |
-    Check the finished request. Print it, then sign and date it. Attach any extra page you used to explain your reason. File it with the clerk of the court that sealed the case and keep a copy. The interview does not file the request. Ask the clerk how you will get the court’s decision.
+    Print the form. Check your answers, then sign and date it. If you used an extra page, attach it. File the form with the clerk at the court that sealed the case. Keep a copy and ask how you will get the court’s answer.
   integrated_efiling: false
   integrated_email_filing: false
 ---
@@ -58,8 +57,9 @@ code: |
 code: |
   github_repo_name =  'docassemble-MATCRequestReleaseOfInfo'
 ---
-code: |
-  interview_short_title = "Request for Release of Information (Sealed Eviction Case)"
+template: interview_short_title
+content: |
+  Ask to see a sealed eviction record
 ---
 code: |
   al_form_type = "existing_case" 
@@ -78,6 +78,7 @@ id: interview_order_request_release_of_info
 code: |
   court_department
   requester_name
+  requester_street
   interview_order_request_release_of_info = True
 ---
 ###################### Main order ######################
@@ -92,6 +93,12 @@ code: |
     other_case_exit
   if not any([is_named_party, is_for_psejg, is_for_moneyjudgement, is_for_crim_investigation]):
     no_reason_exit
+  if is_for_psejg:
+    psejg_info_block
+  if is_for_moneyjudgement:
+    moneyjudgment_info_block
+  if is_for_crim_investigation:
+    crim_info_block
   interview_order_request_release_of_info
   # Store anonymous data for analytics / statistics
   store_variables_snapshot(
@@ -109,9 +116,7 @@ continue button field: request_release_of_info_intro
 question: |
   Ask to see a sealed eviction record
 subquestion: |
-  A sealed record is a court file the public cannot see. This form asks the court
-  for access. The court decides what you can see. Get the court name, case number,
-  and names of both sides from your case papers.
+  A sealed file is private. This form asks the court to let you see it.
 ---
 id: sealed case
 question: |
@@ -125,8 +130,7 @@ event: other_case_exit
 question: |
   This form is for sealed eviction cases in Massachusetts
 subquestion: |
-  To seal a case, or to learn how access works, see the
-  [court's guide to sealed eviction records](https://www.mass.gov/info-details/sealing-eviction-court-records).
+  To seal your own case, read the [court’s guide](https://www.mass.gov/info-details/sealing-eviction-court-records).
 buttons:
   - Exit: exit
 ---
@@ -134,52 +138,71 @@ id: grounds for access
 question: |
   Why do you need the record?
 subquestion: |
-  Check each box that fits. Leave them blank if none fit.
-  For research and other public purposes, tell the court why you need access.
-  If you need names or other details that identify people, explain why you need them.
-  Those details usually stay sealed.
-  The court cannot release those details for business use under that rule.
-  [Read the access rules in section 16(f)–(h)](https://malegislature.gov/Laws/GeneralLaws/PartIII/TitleIII/Chapter239/Section16).
+  Check all that fit. Leave the boxes blank if none fit.
+  [Read the state law](https://malegislature.gov/Laws/GeneralLaws/PartIII/TitleIII/Chapter239/Section16).
 fields:
-  - I am a named party in this case, or I represent a named party: is_named_party
+  - I am a party in this case, or I represent a party: is_named_party
     datatype: yesno
-  - I need it for public safety, research, teaching, news reporting, or government work: is_for_psejg
+    help: The case papers name each party as a plaintiff or defendant.
+  - I need it for public safety, research, teaching, news reporting, or a government purpose: is_for_psejg
     datatype: yesno
-  - I need it to collect money a court ordered someone to pay: is_for_moneyjudgement
+  - I need it to collect money the court ordered someone to pay: is_for_moneyjudgement
     datatype: yesno
-  - I need it to pursue a criminal investigation or prosecution, or information from the record was entered into evidence in a prosecution that led to a charge: is_for_crim_investigation
+  - One of these two reasons about a crime fits: is_for_crim_investigation
     datatype: yesno
-  - Explain your public purpose: psejg_info_block
-    show if: is_for_psejg
+  - note: |
+      * You need the record to investigate a crime or prosecute a criminal case.
+      * Part of this record was entered as evidence in a criminal case. That case led to a charge.
+---
+id: public purpose details
+question: |
+  Why do you need the record for this public purpose?
+subquestion: |
+  Say why you need the record. The court weighs your need against the reasons the parties and the public have to keep it private.
+
+  Names and other details that tell who was in the case usually stay sealed.
+  If you need them, say why. This rule bars sharing those details for business use.
+fields:
+  - My reason: psejg_info_block
     maxlength: 44
-  - More details about your public purpose (optional): psejg_info_block_more
-    show if: is_for_psejg
-    required: False
-    maxlength: 70
-  - Explain the money judgment: moneyjudgment_info_block
-    show if: is_for_moneyjudgement
-    maxlength: 60
-  - More details about the judgment (optional): moneyjudgment_info_block_more
-    show if: is_for_moneyjudgement
-    required: False
-    maxlength: 70
-  - Explain the criminal matter: crim_info_block
-    show if: is_for_crim_investigation
-    maxlength: 24
-  - More details about the criminal matter (optional): crim_info_block_more
-    show if: is_for_crim_investigation
+  - More details (optional): psejg_info_block_more
     required: False
     maxlength: 70
   - note: |
-      If you need more space, attach a page when you file. Put the case number on it.
+      Need more room? Type “See attached.” File your extra page with this form. Add the case number if known.
+---
+id: money judgment details
+question: |
+  How will the record help you collect the money owed?
+fields:
+  - My reason: moneyjudgment_info_block
+    maxlength: 60
+  - More details (optional): moneyjudgment_info_block_more
+    required: False
+    maxlength: 70
+  - note: |
+      Need more room? Type “See attached.” File your extra page with this form. Add the case number if known.
+---
+id: criminal matter details
+question: |
+  Why do you need the record for the criminal case or investigation?
+fields:
+  - My reason: crim_info_block
+    maxlength: 24
+  - More details (optional): crim_info_block_more
+    required: False
+    maxlength: 70
+  - note: |
+      Need more room? Type “See attached.” File your extra page with this form. Add the case number if known.
 ---
 id: no reason exit
 event: no_reason_exit
 question: |
-  This request needs a reason listed on the court form
+  You need a reason listed on the form
 subquestion: |
-  Ask the clerk about other ways to get the information you need.
-  You can also [read the court's guide](https://www.mass.gov/info-details/sealing-eviction-court-records).
+  ${ action_button_html(url_action("is_named_party"), label="Change my reasons") }
+
+  Ask the clerk how else to get what you need, or [read the court’s guide](https://www.mass.gov/info-details/sealing-eviction-court-records).
 buttons:
   - Exit: exit
 ---
@@ -187,38 +210,52 @@ id: case details
 question: |
   Which case do you need to see?
 subquestion: |
-  Use the details from the court record if you have them. If you do not know the case number or names, leave those lines blank and ask the clerk how to complete them before you sign or file.
+  Use your case papers. Leave blanks if needed. Ask the clerk about them before you sign.
 fields:
   - Court department: court_department
+    required: False
+    help: If your court is missing, ask the clerk which form to use.
     choices:
-      - Boston Municipal Court
-      - District Court
-      - Housing Court
+      - Boston Municipal Court: Boston Municipal Court
+      - District Court: District Court
+      - Housing Court: Housing Court
   - Court division or county: court_division
+    required: False
   - Case number (docket number): docket_number
     required: False
-  - Landlord or owner listed as plaintiff: plaintiff_names
+  - Landlord or owner named on the form (plaintiff): plaintiff_names
     required: False
-  - Tenant or occupant listed as defendant: defendant_names
+  - Tenant or occupant (defendant): defendant_names
     required: False
 ---
 id: requester
 question: |
-  How can the court reach you?
+  Who is asking for the record?
 subquestion: |
-  Use your own name. You will sign the printed form.
+  Give the name you will sign.
 fields:
   - Full name: requester_name
-  - Firm or agency, if any: agency1
+  - Name of your firm or agency, if you have one: agency1
     required: False
   - Lawyer's bar number, if you have one: bar_number
     required: False
+---
+id: requester contact details
+question: |
+  How can the court reach you?
+subquestion: |
+  Give an address where you get mail. If sharing it is unsafe, ask the clerk what to write.
+fields:
   - Street address: requester_street
+    required: False
   - Apartment or unit: requester_unit
     required: False
   - City or town: requester_city
+    required: False
   - State: requester_state
+    required: False
   - ZIP code: requester_zip
+    required: False
   - Home or work phone: requester_phone
     required: False
   - Cell phone: requester_mobile
@@ -229,7 +266,7 @@ fields:
 ---
 id: preview sealed record request
 question: |
-  Check your request
+  Check your form
 subquestion: |
   ${ al_court_bundle.as_pdf(key="preview") }
 
@@ -243,34 +280,50 @@ question: |
 review:
   - Edit: court_department
     button: |
-      **Case**: ${ docket_number }, ${ court_department }, ${ court_division }. ${ plaintiff_names } v. ${ defendant_names }
+      **Case details**: ${ ", ".join(filter(None, [court_department, court_division, docket_number, plaintiff_names, defendant_names])) or "Left blank" }
   - Edit: is_named_party
     button: |
-      **Why you need access**:
+      **Why you need the record**
       % if is_named_party:
-      You are a named party or represent a named party.
+      * Named party or representative
       % endif
       % if is_for_psejg:
-      Public purpose: ${ psejg_info_block } ${ psejg_info_block_more }
+      * Public purpose
       % endif
       % if is_for_moneyjudgement:
-      Money judgment: ${ moneyjudgment_info_block } ${ moneyjudgment_info_block_more }
+      * Collect a money judgment
       % endif
       % if is_for_crim_investigation:
-      Criminal matter: ${ crim_info_block } ${ crim_info_block_more }
+      * Criminal matter
       % endif
+  - Edit: psejg_info_block
+    show if: is_for_psejg
+    button: |
+      **Public purpose**: ${ psejg_info_block } ${ psejg_info_block_more }
+  - Edit: moneyjudgment_info_block
+    show if: is_for_moneyjudgement
+    button: |
+      **Money judgment**: ${ moneyjudgment_info_block } ${ moneyjudgment_info_block_more }
+  - Edit: crim_info_block
+    show if: is_for_crim_investigation
+    button: |
+      **Criminal matter**: ${ crim_info_block } ${ crim_info_block_more }
   - Edit: requester_name
     button: |
-      **Your contact details**: ${ requester_name }, ${ requester_street } ${ requester_unit }, ${ requester_city }, ${ requester_state } ${ requester_zip }. ${ requester_phone } ${ requester_mobile } ${ requester_email }. ${ agency1 } ${ bar_number }
+      **Person asking**: ${ ", ".join(filter(None, [requester_name, agency1, bar_number])) }
+  - Edit: requester_street
+    button: |
+      **Contact details**: ${ ", ".join(filter(None, [requester_street, requester_unit, requester_city, requester_state, requester_zip, requester_phone, requester_mobile, requester_email])) or "Left blank" }
 ---
 id: download request_release_of_info
 event: request_release_of_info_download
 question: |
-  All done
+  Print, sign, and file your form
 subquestion: |
-  Print the request. Check the boxes and names. Sign and date it under penalty of perjury. File it with the clerk at the court that sealed the case.
-  
-  View, download and send your form below. Click the "Edit answers" button to fix any mistakes.
+  Check your answers. Sign and date the printed form. Your signature means you swear the facts are true.
+  File it and any extra pages with the clerk at the court that sealed the case.
+
+  Keep a copy. If you email yourself one, you still need to file.
 
   ${ action_button_html(url_action('review_request_release_of_info'), label='Edit answers', color='info') }
   
@@ -285,12 +338,12 @@ progress: 100
 # ALDocument objects specify the metadata for each template
 objects:
   - request_release_of_info_Post_interview_instructions: ALDocument.using(title="Instructions", filename="request_release_of_info_next_steps.docx", enabled=True, has_addendum=False)
-  - request_release_of_info_attachment: ALDocument.using(title="Request Release of Info", filename="request_release_of_info", enabled=True, has_addendum=False, )
+  - request_release_of_info_attachment: ALDocument.using(title="Form to file with the court", filename="request_release_of_info", enabled=True, has_addendum=False, )
 ---
 # Bundles group the ALDocuments into separate downloads, such as for court and for the user
 objects:
-  - al_user_bundle: ALDocumentBundle.using(elements=[request_release_of_info_Post_interview_instructions, request_release_of_info_attachment], filename="request_release_of_info", title="All forms to download for your records", enabled=True)
-  - al_court_bundle: ALDocumentBundle.using(elements=[request_release_of_info_attachment],  filename="request_release_of_info", title="All forms to deliver to court", enabled=True)
+  - al_user_bundle: ALDocumentBundle.using(elements=[request_release_of_info_Post_interview_instructions, request_release_of_info_attachment], filename="request_release_of_info", title="Form and instructions", enabled=True)
+  - al_court_bundle: ALDocumentBundle.using(elements=[request_release_of_info_attachment],  filename="request_release_of_info", title="Form to file", enabled=True)
 ---
 # Each attachment defines a key in an ALDocument. We use `i` as the placeholder here so the same template is 
 # used for "preview" and "final" keys, and logic in the template checks the value of 
