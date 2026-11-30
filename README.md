@@ -1,16 +1,16 @@
 # Ask to see a sealed eviction record
 
-Ask a Massachusetts court for access to a sealed eviction record. This interview fills out the Request for Release of Information (Sealed Eviction Case), form TC0110. Use it to ask to see information in a case that is already sealed. If you want to seal your own eviction record, you need a different form. Gather the case details you know and your reason for asking. Then print and sign the request and file it with the court that sealed the case. The court decides what you can see.
+Use this form to ask to see a sealed eviction record in Massachusetts. A sealed record is a court file the public cannot see. If you want to seal your own case, you need a different form. At the end, print and sign the form. File it with the court that sealed the case. The court decides what you can see.
 
-You can ask if you are a party named in the case or represent one. The form also lists reasons tied to public safety, research, teaching, news reporting, a governmental purpose, collecting a money judgment, and certain criminal matters. The court decides what it may release.
+You can ask to see the record if you are a party in the case or act for one. A party is a person or group named in the case as a plaintiff or defendant. You can also ask for other reasons, such as research or collecting money the court ordered someone to pay. The form lists all the reasons you can use.
 
 ## Before you start
 
-Gather the court name and division, case number, and names of the landlord and tenant if you have them. Have your contact information ready. If you are asking for a reason other than being a party or representing one, be ready to say what you need and why. If you lack case details, ask the clerk how to complete those lines.
+Look for the court name, case number, and names of the landlord and tenant on your case papers. Have your own contact details ready. If you do not have the case papers, fill in what you know. Ask the clerk about any blanks before you file.
 
 ## After you finish
 
-Check the finished request. Print it, then sign and date it. Attach any extra page you used to explain your reason. File it with the clerk of the court that sealed the case and keep a copy. The interview does not file the request. Ask the clerk how you will get the court’s decision.
+Print the form. Check your answers, then sign and date it. If you used an extra page, attach it. File the form with the clerk at the court that sealed the case. Keep a copy and ask how you will get the court’s answer.
 
 Start at `docassemble.MATCRequestReleaseOfInfo:request_release_of_info.yml`.
 
